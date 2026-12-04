@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSL Grade Finder</title>
+<style>
+:root{color-scheme:light;--ink:#172830;--muted:#50646e;--line:#d8e2e6;--night:#10242c;--green:#086c59;--wash:#ecf6f2;--paper:#f4f7f8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.07em;line-height:1.02}h2{font-size:1.45rem;letter-spacing:-.035em}h3{font-size:1.35rem;letter-spacing:-.035em}header{background:var(--night);color:#fff}header .wrap{padding-block:25px 48px}.brand{font-size:.85rem;font-weight:750;letter-spacing:.13em;color:#9fe1ce;margin-bottom:25px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px}.hero p{color:#bed0d7;margin-top:12px;max-width:570px}.stats{white-space:nowrap;color:#a4dbc9;font-size:.88rem;font-weight:650}.wrap{width:min(1250px,calc(100% - 40px));margin:auto}nav{display:flex;gap:8px;padding:17px 0}button,select,input,textarea{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:8px;padding:9px 14px;font-weight:680}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #31a188;outline-offset:3px}.nav{background:transparent;color:var(--muted)}.nav[aria-pressed=true]{background:white;border-color:var(--line);color:var(--ink)}.layout{display:grid;grid-template-columns:minmax(285px,365px) minmax(0,1fr);align-items:start;gap:22px;padding-bottom:38px}.panel,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.fields{display:grid;gap:13px;margin-top:16px}label{display:block;font-size:.88rem;font-weight:680}input,select,textarea{display:block;width:100%;margin-top:4px;border:1px solid #aebfc7;background:#fff;color:var(--ink);border-radius:7px;padding:8px 10px;min-height:42px}textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{background:var(--green);color:white}.secondary{background:white;border-color:var(--line);color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}details{margin-top:12px}summary{cursor:pointer;font-weight:650;color:#175d51}small,.muted{color:var(--muted)}.muted{font-size:.9rem}.results-head{margin-bottom:12px}.results{display:grid;gap:12px}.card-top{display:flex;align-items:start;justify-content:space-between;gap:12px}.badge{font-size:.78rem;font-weight:700;padding:4px 9px;background:var(--wash);color:#12604f;border-radius:6px;white-space:nowrap}.review{background:#fff2d9;color:#764902}.error{color:#9b291c}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}.metric{border-top:1px solid var(--line);padding-top:8px}.metric b{display:block;font-size:1.1rem}.metric span{font-size:.79rem;color:var(--muted)}.reason{margin-top:7px}.warning{border-left:3px solid #d4a64e;background:#fff9ed;padding:9px 11px;margin-top:10px;font-size:.89rem}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.91rem;margin-top:10px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.source{white-space:pre;overflow:auto;max-height:320px;background:var(--paper);padding:12px;font-size:.78rem}.callout{background:#e8f1ef;padding:12px 14px;border-radius:8px;margin:10px 0 14px}.catalog-controls{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.method{max-width:820px;margin-bottom:32px}.method p{margin-top:10px}[hidden]{display:none!important}footer{padding:16px 0 35px;font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.layout,.catalog-grid{grid-template-columns:1fr}.hero{display:block}.stats{margin-top:12px}.wrap{width:calc(100% - 28px)}.panel,.card{padding:16px}}
+:root {
+  --ink: #11223a;
+  --muted: #50617a;
+  --line: #d9e1ec;
+  --night: #101f36;
+  --green: #244fc4;
+  --wash: #edf7f2;
+  --paper: #f3f6fb;
+}
+.wrap { width: min(1200px, calc(100% - 64px)); }
+.masthead { overflow: hidden; background: #101f36; }
+.masthead .wrap { padding-block: 0; }
+.mastbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; border-bottom: 1px solid #ffffff29; }
+.brand { display: flex; align-items: center; gap: 12px; margin: 0; color: #e6eeff; letter-spacing: .05em; }
+.wordmark { display: inline-grid; place-items: center; width: 46px; height: 35px; background: #f0f4ff; color: #101f36; border-radius: 5px; font-weight: 850; }
+.stats { color: #c2d1eb; white-space: normal; }
+.hero { position: relative; display: block; padding-block: 46px 56px; isolation: isolate; }
+.hero > div { position: relative; z-index: 1; }
+.hero h1 { max-width: 680px; font-size: clamp(2.65rem, 6vw, 5rem); letter-spacing: -.065em; }
+.hero p { color: #c2d1eb; max-width: 490px; }
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -48px 0 48%;
+  opacity: .85;
+  background:
+    radial-gradient(ellipse at 78% 90%, #4167ba 0%, transparent 53%),
+    repeating-linear-gradient(140deg, #30456b 0 1px, transparent 1px 25px);
+  mask-image: linear-gradient(to right, transparent 2%, #000 85%);
+}
+.view-bar { background: white; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+nav { padding: 0; gap: 24px; overflow-x: auto; }
+.nav { padding: 15px 2px 13px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; white-space: nowrap; }
+.nav:hover { color: var(--green); }
+.nav[aria-pressed=true] { color: var(--green); border-color: var(--green); }
+.layout { grid-template-columns: minmax(290px, 345px) minmax(0, 1fr); gap: 28px; }
+.panel, .card { border-radius: 12px; box-shadow: 0 2px 5px #162e4d06; }
+.panel h2 { font-size: 1.26rem; }
+.fields { gap: 15px; }
+input, textarea, select { border-color: #bdc9da; }
+select {
+  appearance: none;
+  padding-right: 34px;
+  background: linear-gradient(45deg, transparent 49%, #526584 50%) right 16px center / 5px 5px no-repeat,
+    linear-gradient(135deg, #526584 49%, transparent 50%) right 11px center / 5px 5px no-repeat white;
+}
+:focus-visible { outline: 3px solid #436ade; outline-offset: 3px; }
+.primary:hover { background: #183da4; }
+.secondary:hover { background: #edf2ff; }
+summary { color: #244783; }
+form > details { border-top: 1px solid var(--line); padding-top: 11px; }
+form .actions .primary { flex: 1; }
+.results-head { margin-bottom: 14px; }
+.results-head h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.callout { background: #e7eeff; border-left: 3px solid #4167ce; padding: 13px 16px; }
+.metrics { background: #f3f6fb; border-radius: 8px; padding: 10px 12px; }
+.metric { border: 0; padding: 0; }
+.metric + .metric { padding-left: 8px; border-left: 1px solid var(--line); }
+.badge { white-space: normal; }
+.results > details > .results { margin-top: 10px; }
+#library-count { margin-bottom: 12px; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mastbar { min-height: 60px; }
+  .mastbar .stats { font-size: .78rem; text-align: right; margin-top: 0; }
+  .hero { padding-block: 32px 37px; }
+  .hero::after { right: -16px; }
+}
+@media (max-width: 460px) {
+  .brand-label { display: none; }
+  .catalog-controls, .metrics { grid-template-columns: 1fr 1fr; }
+  .metric:nth-child(3) { border-left: 0; padding-left: 0; }
+  nav { gap: 18px; }
+  .nav { font-size: .875rem; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="mastbar">
+      <div class="brand"><span class="wordmark">JSL</span><span class="brand-label">Material selection</span></div>
+      <div class="stats">63 grade records · 4 brochure series</div>
+    </div>
+    <div class="hero">
+      <div><h1>Stainless steel<br>grade finder</h1><p>Screen grades against your application, compare trade-offs, and trace material properties back to the JSL brochures.</p></div>
+    </div>
+  </div>
+</header>
+<div class="view-bar">
+  <nav class="wrap" aria-label="Views">
+    <button class="nav" data-view="finder" aria-pressed="true" aria-controls="finder">Recommender</button>
+    <button class="nav" data-view="library" aria-pressed="false" aria-controls="library">Grade library</button>
+    <button class="nav" data-view="method" aria-pressed="false" aria-controls="method">Method</button>
+  </nav>
+</div>
+<main class="wrap">
+<section id="finder" class="layout">
+<form class="panel" id="requirements"><h2>Application requirements</h2>
+<div class="fields">
+<label>Application<select name="app"><option value="">Any application</option><option value="cook" selected>Cookware and appliances</option><option value="food">Food and beverage equipment</option><option value="arch">Architecture and construction</option><option value="auto">Automotive</option><option value="rail">Rail and transport</option><option value="chem">Chemical and process equipment</option><option value="tank">Tanks and vessels</option><option value="heat">Heat equipment</option><option value="oil">Oil and gas</option><option value="cut">Cutlery and blades</option></select></label>
+<label>Service environment<select name="env"><option value="">Unspecified</option><option value="mild" selected>Mild / indoor</option><option value="outdoor">Outdoor atmosphere</option><option value="marine">Coastal atmosphere</option><option value="wet">Chloride immersion</option><option value="acid">Chemical exposure</option><option value="heat">Elevated temperature</option></select></label>
+<label>Fabrication<select name="fab"><option value="">Any fabrication method</option><option value="weld">Welding</option><option value="bend">Bending</option><option value="draw">Deep drawing</option></select></label>
+<label>Ranking priority<select name="priority"><option value="balanced">Balanced</option><option value="corrosion">Pitting resistance indicator</option><option value="strength">Higher yield strength</option><option value="cost">Lower quoted price</option></select></label>
+</div>
+<details><summary>Engineering limits</summary><div class="fields">
+<div class="pair"><label>Min. yield (MPa)<input name="ys" type="number" min="0" step="any" placeholder="e.g. 350"></label><label>Min. tensile (MPa)<input name="uts" type="number" min="0" step="any"></label></div>
+<div class="pair"><label>Min. elongation (%)<input name="el" type="number" min="0" max="100" step="any"></label><label>Min. PREN<input name="pren" type="number" min="0" step="any"></label></div>
+<label>Product form<select name="product"><option value="">Any form</option><option value="sheet">Sheet</option><option value="plate">Plate</option><option value="coil">Coil</option><option value="strip">Strip</option></select></label>
+</div></details>
+<details><summary>Supplier quotes</summary><div class="fields">
+<label>Currency<select name="currency"><option>INR</option><option>USD</option><option>EUR</option></select></label>
+<label>Price per kg<textarea name="quotes" rows="3" placeholder="J304 = 210&#10;J430 = 165"></textarea></label>
+<label>Maximum price per kg<input name="budget" type="number" min="0" step="any"></label>
+<small>Use one grade name and price per line, with comparable quote terms.</small>
+</div></details>
+<div class="actions"><button class="primary" type="submit">Find grades</button><button type="reset" class="secondary">Reset</button></div><p class="error" id="form-error" role="alert"></p>
+</form>
+<section aria-labelledby="results-title"><div class="results-head"><h2 id="results-title">Grade recommendations</h2><p class="muted" id="result-count" role="status"></p></div><div id="guide"></div><div id="results" class="results"></div></section>
+</section>
+<section id="library" hidden><div class="catalog-controls"><label>Search grades<input id="search" type="search" placeholder="Grade, designation or application"></label><label>Series<select id="series"><option value="">All series</option><option>200</option><option>300</option><option>400</option><option>Duplex</option></select></label></div><p class="muted" id="library-count" role="status"></p><div class="catalog-grid" id="catalog"></div></section>
+<section id="method" class="panel method" hidden><h2>How grades are ranked</h2>
+<p>Engineering limits are screened first using brochure minimums, listed product forms and supplier quotes. Grades with missing evidence appear as conditional candidates. Grades whose documented values miss a limit appear in the excluded list.</p>
+<p>Within each group, the model gives four points for a documented application match, three for environment evidence and two for fabrication evidence. The selected priority adds up to four points for the relative yield strength, PREN or quoted cost. Balanced ranking uses the documented application, environment and fabrication matches. Ties are sorted by grade name.</p>
+<p>PREN is calculated as Cr + 3.3 × Mo + 16 × N using the brochure’s lower composition bounds when all three are present. A brochure-reported minimum takes precedence. Sample values and approximate figures are shown in the library. PREN is an indicator for pitting resistance and does not establish suitability in a specific service.</p>
+<p>Outdoor or mild evidence and fabrication tags are based on the reference pilot’s reading of the brochures. Chloride immersion, chemical exposure and elevated-temperature service require application-specific review. Check exposure chemistry, concentration, temperature, stresses, weld condition and governing specifications before procurement.</p>
+<p>The catalog combines the pilot’s normalized grade records with text extracted from the attached brochures. Grade details include the PDF page range, normalized properties and extracted page text. A numeric cross-check checks whether mechanical values appear on assigned pages. Values with unresolved brochure attribution are withheld from screening.</p>
+<div class="actions"><button class="secondary" id="download">Download grade data (JSON)</button></div></section>
+<footer>JSL brochure-based screening · Confirm grade and product condition with the supplier.</footer>
+</main>
+<script id="grade-data" type="application/json">__DATA__</script>
+<script>
+__MODEL__
+__UI__
+</script>
+</body></html>
